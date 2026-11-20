@@ -1,0 +1,12 @@
+{
+  "skills": [
+    {
+      "name": "rango",
+      "description": "Rango Exchange: cross-chain and same-chain token swaps and bridges across 100+ blockchains (EVM, Solana, Bitcoin, Tron, Starknet, Sui, Hyperliquid, TON, XRPL, Stellar and more), through the `rango` CLI, the Rango MCP server or the REST API.",
+      "files": [
+        "SKILL.md",
+        "references/REFERENCE.md"
+      ]
+    }
+  ]
+}
