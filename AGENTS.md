@@ -2,8 +2,8 @@
 
 Agent Skills that teach AI agents to use [Rango Exchange](https://rango.exchange)
 through the `rango` CLI, the Rango MCP server and the REST API. Users install
-them with `npx skills add Anttarress/rango-skills`, or with `rango agent setup`
-from the [Rango CLI](https://github.com/Anttarress/rango-cli). This repository is
+them with `npx skills add rango-exchange/rango-skills`, or with `rango agent setup`
+from the [Rango CLI](https://github.com/rango-exchange/rango-cli). This repository is
 the only copy of the skills. There are no releases; the Git commit is the version.
 
 ## Layout
