@@ -7,13 +7,13 @@ and bridges across 100+ blockchains.
 ## Install
 
 ```bash
-npx skills add Anttarress/rango-skills
+npx skills add rango-exchange/rango-skills
 ```
 
 It asks which agents to install for (Claude Code, Cursor, Codex and others) and
 whether for this project or for every project.
 
-With the [Rango CLI](https://github.com/Anttarress/rango-cli), one command installs
+With the [Rango CLI](https://github.com/rango-exchange/rango-cli), one command installs
 the same skills and connects your agents to the Rango MCP server:
 
 ```bash
@@ -47,7 +47,7 @@ bot or backend on Rango.
 A skill is instructions. To act on them an agent needs one of these, and the
 skill tells it which to use:
 
-- the `rango` CLI ([install](https://github.com/Anttarress/rango-cli#readme)),
+- the `rango` CLI ([install](https://github.com/rango-exchange/rango-cli#readme)),
   with a key set by `rango auth set <key>`
 - the Rango MCP server, which `rango agent setup` registers
 - an API key, for code that calls the REST API itself

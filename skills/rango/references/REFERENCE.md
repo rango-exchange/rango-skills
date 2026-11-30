@@ -418,4 +418,4 @@ print(f"{route['swapper']['title']}: receive {received} {route['to']['symbol']},
 - Main API flow: https://docs.rango.exchange/api-integration/main-api-multi-step/api-flow
 - Error codes: https://docs.rango.exchange/api-troubleshooting
 - Supported chains and protocols: https://docs.rango.exchange/integrations
-- CLI and MCP server source: https://github.com/Anttarress/rango-cli
+- CLI and MCP server source: https://github.com/rango-exchange/rango-cli

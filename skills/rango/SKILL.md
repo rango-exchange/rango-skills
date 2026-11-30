@@ -260,4 +260,4 @@ and response fields, transaction shapes, message passing and code samples; read 
 when you are writing code against the API rather than calling tools.
 
 Docs: https://docs.rango.exchange (index for agents: https://docs.rango.exchange/llms.txt;
-any page as Markdown by adding `.md`) · Source: https://github.com/Anttarress/rango-cli
+any page as Markdown by adding `.md`) · Source: https://github.com/rango-exchange/rango-cli
