@@ -33,10 +33,9 @@ poll until the swap lands. **Nothing in the CLI or MCP server signs or sends.**
 `main_*` tools this skill names. `rango agent setup` connects Claude Code, Cursor
 and Codex to it, and `rango agent setup --status` shows which server an agent uses.
 
-Rango's hosted MCP server (`https://mcp.rango.exchange/mcp`) is a separate
-deployment. Its tools have other names (`get_quote`, `create_swap`, `check_status`
-and so on), and each takes the API key as an `api_key` argument. Look at the tools
-you actually have before calling one; the flows and rules below hold for both.
+A hosted Rango MCP server is not guaranteed to match it: its tools can have other
+names and can ask for the API key as an argument. Look at the tools you actually
+have before calling one; the flows and rules below hold either way.
 
 CLI setup: `npm i -g @rango-exchange/cli`, then `rango auth set <key>` (keys from
 https://discord.gg/q3EngGyTrZ), then `rango auth test`.
