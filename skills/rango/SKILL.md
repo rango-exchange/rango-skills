@@ -25,16 +25,19 @@ poll until the swap lands. **Nothing in the CLI or MCP server signs or sends.**
 
 | You are | Use |
 |---|---|
-| In a shell or a subprocess | `rango …` commands. JSON when piped; exit codes 2 args, 3 key, 4 API, 5 network |
+| In a shell or a subprocess | `rango …` commands. JSON when piped; exit codes 2 rejected argument, 3 key, 4 API, 5 network, 1 anything else (a missing flag included) |
 | In an MCP-capable host | the `basic_*` and `main_*` tools of the Rango MCP server |
 | Writing a backend | REST at `https://api.rango.exchange` with `?apiKey=…` ([reference](references/REFERENCE.md)) |
 
-The MCP server is either hosted by Rango or run on the user's machine with
-`rango mcp`; the tools are the same, so do not assume which one you are talking
-to. `rango agent setup` connects Claude Code, Cursor and Codex to it, and
-`rango agent setup --status` shows which server an agent uses.
+`rango mcp` runs the MCP server on the user's machine, with the `basic_*` and
+`main_*` tools this skill names. `rango agent setup` connects Claude Code, Cursor
+and Codex to it, and `rango agent setup --status` shows which server an agent uses.
 
-CLI setup: `npm i -g @rango-dev/cli`, then `rango auth set <key>` (keys from
+A hosted Rango MCP server is not guaranteed to match it: its tools can have other
+names and can ask for the API key as an argument. Look at the tools you actually
+have before calling one; the flows and rules below hold either way.
+
+CLI setup: `npm i -g @rango-exchange/cli`, then `rango auth set <key>` (keys from
 https://discord.gg/q3EngGyTrZ), then `rango auth test`.
 
 ## Two surfaces
@@ -49,7 +52,7 @@ They take different inputs. Mixing them up is the most common mistake:
 | | Basic | Main |
 |---|---|---|
 | Amount | smallest unit, integer string: `"1000000"` is 1 USDC | human decimal: `"1"` |
-| Token | `BLOCKCHAIN.SYMBOL--ADDRESS` | `--from-blockchain`, `--from-symbol`, `--from-address` |
+| Token | `BLOCKCHAIN--ADDRESS` or `BLOCKCHAIN.SYMBOL--ADDRESS` | `--from-blockchain`, `--from-symbol`, `--from-address` |
 | `--from-address` is | the user's wallet | the source token's contract |
 | Wallets | `--from-address`, `--to-address` | `--selected-wallets '{"ETH":"0x…"}'` |
 | `requestId` to track with | the one `swap` returned | the chosen route's |
@@ -58,9 +61,14 @@ They take different inputs. Mixing them up is the most common mistake:
 
 ```text
 BSC.BNB                                                  native coin
-ETH.USDC--0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48     token
+ETH--0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48          token, by address
+ETH.USDC--0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48     token, with its symbol
 SOLANA.SOL                 ARBITRUM.USDT--0xfd08…        more examples
 ```
+
+Both token forms are accepted. The one with the symbol is what `rango basic token`
+prints and is required for Cosmos tokens; Rango's docs give the address-only form
+as the current one for every other chain.
 
 Blockchain names come from `rango basic chains` (`BSC`, `ETH`, `ARBITRUM`, `AVAX_CCHAIN`,
 `POLYGON`, `BASE`, `SOLANA`), never guessed. Token addresses and decimals come from
